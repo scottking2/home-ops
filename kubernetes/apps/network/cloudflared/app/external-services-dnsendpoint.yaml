@@ -36,7 +36,3 @@ spec:
       recordType: CNAME
       targets:
         - external.${SECRET_DOMAIN}
-    - dnsName: cruise-caller.${SECRET_DOMAIN}
-      recordType: CNAME
-      targets:
-        - external.${SECRET_DOMAIN}

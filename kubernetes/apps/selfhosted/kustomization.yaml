@@ -5,4 +5,3 @@ resources:
   - ./namespace.yaml
   - ./teslamate/ks.yaml
   - ./grafana/ks.yaml
-  - ./cruise-caller/ks.yaml
