@@ -50,6 +50,19 @@ spec:
                 else
                   echo "automations.yaml already exists, skipping"
                 fi
+                mkdir -p /config/dashboards /config/www/community/kiosk-mode
+                if [ ! -f /config/dashboards/king-family.yaml ]; then
+                  cp /config-base/king-family.yaml /config/dashboards/king-family.yaml
+                  echo "Seeded king-family.yaml"
+                fi
+                if [ ! -f /config/dashboards/king-nav.yaml ]; then
+                  cp /config-base/king-nav.yaml /config/dashboards/king-nav.yaml
+                  echo "Seeded king-nav.yaml"
+                fi
+                if [ ! -f /config/www/community/kiosk-mode/kiosk-mode.js ]; then
+                  cp /config-base/kiosk-mode.js /config/www/community/kiosk-mode/kiosk-mode.js
+                  echo "Seeded kiosk-mode.js"
+                fi
         containers:
           app:
             image:
@@ -132,4 +145,13 @@ spec:
             readOnly: true
           - path: /config-base/automations.yaml
             subPath: automations.yaml
+            readOnly: true
+          - path: /config-base/king-family.yaml
+            subPath: king-family.yaml
+            readOnly: true
+          - path: /config-base/king-nav.yaml
+            subPath: king-nav.yaml
+            readOnly: true
+          - path: /config-base/kiosk-mode.js
+            subPath: kiosk-mode.js
             readOnly: true

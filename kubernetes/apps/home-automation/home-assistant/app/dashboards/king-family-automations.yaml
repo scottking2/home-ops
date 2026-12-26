@@ -1,0 +1,107 @@
+- id: king_ellen_tv_start
+  alias: King - Start Ellen TV session
+  description: Opt-in only. Does not run when Scott turns the TV on with the remote.
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: input_boolean.ellen_tv_session
+      to: "on"
+  action:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.gwen_tv_session
+    - variables:
+        apple_tv: >
+          {% set found = states.media_player
+             | selectattr('entity_id', 'search', 'apple_tv')
+             | map(attribute='entity_id') | list %}
+          {{ found[0] if found else '' }}
+    - if:
+        - condition: template
+          value_template: "{{ apple_tv | length > 0 }}"
+      then:
+        - action: media_player.turn_on
+          data:
+            entity_id: "{{ apple_tv }}"
+
+- id: king_gwen_tv_start
+  alias: King - Start Gwen TV session
+  description: Opt-in only. Does not run when Scott turns the TV on with the remote.
+  mode: single
+  trigger:
+    - platform: state
+      entity_id: input_boolean.gwen_tv_session
+      to: "on"
+  action:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.ellen_tv_session
+    - variables:
+        apple_tv: >
+          {% set found = states.media_player
+             | selectattr('entity_id', 'search', 'apple_tv')
+             | map(attribute='entity_id') | list %}
+          {{ found[0] if found else '' }}
+    - if:
+        - condition: template
+          value_template: "{{ apple_tv | length > 0 }}"
+      then:
+        - action: media_player.turn_on
+          data:
+            entity_id: "{{ apple_tv }}"
+
+- id: king_tv_session_end
+  alias: King - TV session ended
+  description: Sleep the Apple TV only when a kid session ends, not when sports is on with no session.
+  mode: restart
+  trigger:
+    - platform: state
+      entity_id:
+        - input_boolean.ellen_tv_session
+        - input_boolean.gwen_tv_session
+      to: "off"
+  condition:
+    - condition: state
+      entity_id: input_boolean.ellen_tv_session
+      state: "off"
+    - condition: state
+      entity_id: input_boolean.gwen_tv_session
+      state: "off"
+  action:
+    - variables:
+        apple_tv: >
+          {% set found = states.media_player
+             | selectattr('entity_id', 'search', 'apple_tv')
+             | map(attribute='entity_id') | list %}
+          {{ found[0] if found else '' }}
+        child_name: >
+          {{ 'Ellen' if trigger.entity_id.endswith('ellen_tv_session') else 'Gwen' }}
+    - if:
+        - condition: template
+          value_template: >
+            {{ apple_tv | length > 0 and states(apple_tv) in ['playing', 'on', 'paused', 'idle'] }}
+      then:
+        - action: media_player.turn_off
+          data:
+            entity_id: "{{ apple_tv }}"
+        - action: tts.speak
+          target:
+            entity_id: tts.google_translate_en_com
+          data:
+            media_player_entity_id: media_player.kitchen
+            message: "{{ child_name }}'s screen time is up"
+
+- id: king_screen_time_warning
+  alias: King - Screen time 10 minute warning
+  description: Gentle Sonos One announcement. Does not touch the TV.
+  mode: queued
+  trigger:
+    - platform: event
+      event_type: taskmate_screen_time_low
+  action:
+    - action: tts.speak
+      target:
+        entity_id: tts.google_translate_en_com
+      data:
+        media_player_entity_id: media_player.kitchen
+        message: "{{ trigger.event.data.child_name }} has 10 minutes of screen time left"

@@ -1,0 +1,171 @@
+# King Family wall dashboard. 9.7-inch iPad Pro, landscape, iPadOS 16.
+# URL: /king-family-dashboard/<view>
+kiosk_mode:
+  user_settings:
+    - users:
+        - kiosk
+        - Kiosk
+      hide_header: true
+      hide_sidebar: true
+      hide_menubutton: true
+      hide_overflow: true
+      hide_account: true
+      hide_search: true
+      hide_assistant: true
+      hide_notifications: true
+
+title: King Family
+views:
+  - title: Today
+    path: today
+    icon: mdi:calendar-today
+    cards:
+      - !include dashboards/king-nav.yaml
+      - type: markdown
+        content: >
+          # Today
+
+
+          Family and homeschool calendars show up here after the one-time
+          Apple and Google sign-in. Papa-rty and US Holidays stay off this screen.
+      - type: conditional
+        conditions:
+          - entity: input_boolean.show_dinner_card
+            state: "on"
+        card:
+          type: entities
+          title: Dinner
+          show_header_toggle: false
+          entities:
+            - entity: input_text.dinner_tonight
+              name: Tonight
+            - entity: input_text.dinner_tomorrow
+              name: Tomorrow
+            - entity: input_text.dinner_night_3
+              name: Next
+      - type: entities
+        show_header_toggle: false
+        entities:
+          - entity: input_boolean.show_dinner_card
+            name: Show dinner
+
+  - title: Chores
+    path: chores
+    icon: mdi:checkbox-marked-circle-outline
+    cards:
+      - !include dashboards/king-nav.yaml
+      - type: markdown
+        content: >
+          # Chores
+
+
+          Ellen and Gwen use the big cards once TaskMate is finished in
+          Settings. Weekend jobs pay double. A parent approves before points move.
+      - type: glance
+        title: Graham
+        columns: 2
+        show_name: true
+        show_state: false
+        entities:
+          - entity: input_boolean.graham_books
+            name: Books in basket
+            icon: mdi:book-open-variant
+            tap_action:
+              action: toggle
+          - entity: input_boolean.graham_shoes
+            name: Shoes in cubby
+            icon: mdi:shoe-formal
+            tap_action:
+              action: toggle
+      - type: markdown
+        content: >
+          **Make It Right** is a repair job, not a punishment. It shows in
+          TaskMate after the family is added.
+
+  - title: King Bank
+    path: king-bank
+    icon: mdi:bank
+    cards:
+      - !include dashboards/king-nav.yaml
+      - type: markdown
+        content: >
+          # The King Bank
+
+
+          Cash, points, savings jars, and the rewards shop live in TaskMate.
+          The existing King Bank site is still the ledger until that setup is done.
+
+
+          Rewards to add: Pick Friday Family Movie, Stay Up 20 Minutes Late,
+          1-on-1 Ice Cream with Dad, and 30 Minutes Extra Screen Time.
+      - type: button
+        name: Open King Bank
+        icon: mdi:open-in-new
+        show_name: true
+        show_icon: true
+        tap_action:
+          action: url
+          url_path: https://kings.salemkings.com/kiosk
+
+  - title: Screen Time
+    path: screen-time
+    icon: mdi:television
+    cards:
+      - !include dashboards/king-nav.yaml
+      - type: conditional
+        conditions:
+          - entity: input_boolean.ellen_tv_session
+            state: "off"
+          - entity: input_boolean.gwen_tv_session
+            state: "off"
+        card:
+          type: markdown
+          content: >
+            # Parent / Sports Mode (Free)
+
+
+            The living room TV is not using anyone's minutes.
+      - type: conditional
+        conditions:
+          - entity: input_boolean.ellen_tv_session
+            state: "on"
+        card:
+          type: markdown
+          content: "# Ellen is watching"
+      - type: conditional
+        conditions:
+          - entity: input_boolean.gwen_tv_session
+            state: "on"
+        card:
+          type: markdown
+          content: "# Gwen is watching"
+      - type: horizontal-stack
+        cards:
+          - type: button
+            name: Start Ellen's TV
+            icon: mdi:account-child
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: call-service
+              service: input_boolean.turn_on
+              target:
+                entity_id: input_boolean.ellen_tv_session
+          - type: button
+            name: Start Gwen's TV
+            icon: mdi:account-child-circle
+            show_name: true
+            show_icon: true
+            tap_action:
+              action: call-service
+              service: input_boolean.turn_on
+              target:
+                entity_id: input_boolean.gwen_tv_session
+      - type: button
+        name: Stop / Return to Sports Mode
+        icon: mdi:television-off
+        show_name: true
+        show_icon: true
+        tap_action:
+          action: call-service
+          service: script.king_tv_stop

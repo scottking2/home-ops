@@ -1,0 +1,10 @@
+king_tv_stop:
+  alias: Stop TV / Return to Sports Mode
+  description: Ends kid TV sessions. Does not start or stop the TV by itself; the session-end automation does that only if a session was on.
+  mode: single
+  sequence:
+    - action: input_boolean.turn_off
+      target:
+        entity_id:
+          - input_boolean.ellen_tv_session
+          - input_boolean.gwen_tv_session

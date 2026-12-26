@@ -1,0 +1,34 @@
+type: horizontal-stack
+cards:
+  - type: button
+    name: Today
+    icon: mdi:calendar-today
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: navigate
+      navigation_path: /king-family-dashboard/today
+  - type: button
+    name: Chores
+    icon: mdi:checkbox-marked-circle-outline
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: navigate
+      navigation_path: /king-family-dashboard/chores
+  - type: button
+    name: Bank
+    icon: mdi:bank
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: navigate
+      navigation_path: /king-family-dashboard/king-bank
+  - type: button
+    name: TV
+    icon: mdi:television
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: navigate
+      navigation_path: /king-family-dashboard/screen-time
