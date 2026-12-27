@@ -526,7 +526,7 @@ data:
         path: today
         icon: mdi:calendar-today
         cards:
-          - !include dashboards/king-nav.yaml
+          - !include king-nav.yaml
           - type: markdown
             content: >
               # Today
@@ -559,7 +559,7 @@ data:
         path: chores
         icon: mdi:checkbox-marked-circle-outline
         cards:
-          - !include dashboards/king-nav.yaml
+          - !include king-nav.yaml
           - type: markdown
             content: >
               # Chores
@@ -592,7 +592,7 @@ data:
         path: king-bank
         icon: mdi:bank
         cards:
-          - !include dashboards/king-nav.yaml
+          - !include king-nav.yaml
           - type: markdown
             content: >
               # The King Bank
@@ -617,7 +617,7 @@ data:
         path: screen-time
         icon: mdi:television
         cards:
-          - !include dashboards/king-nav.yaml
+          - !include king-nav.yaml
           - type: conditional
             conditions:
               - entity: input_boolean.ellen_tv_session
